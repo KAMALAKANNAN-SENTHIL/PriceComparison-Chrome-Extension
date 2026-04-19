@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "Smart Price Comparison",
+  "version": "1.0",
+  "description": "Dynamically extracts product data, compares prices across platforms asynchronously, and displays an overlay UI.",
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": [
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://*.amazon.in/*",
+    "https://*.amazon.com/*",
+    "https://*.flipkart.com/*",
+    "https://*.shopsy.in/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.amazon.in/*",
+        "https://*.amazon.com/*"
+      ],
+      "js": ["content.js"],
+      "css": ["overlay.css"]
+    }
+  ]
+}
